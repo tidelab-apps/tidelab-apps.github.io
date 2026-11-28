@@ -448,15 +448,88 @@ the station,la gare</pre>
             self.shell(f"countsession/{kind}/index.html", "en", page["title"], "CountSession",
                        None, body, page["description"])
 
-    def needohlist_privacy(self) -> None:
-        page = json.loads((HERE / "needohlist.json").read_text(encoding="utf-8"))
-        body = self.document(page["title"], "Last updated", page["updated"], page["sections"], "")
-        path = "needohlist/privacy/index.html"
-        self.shell(path, "en", page["title"], "NeeDoh Checklist", None, body, page["description"])
-        self.files[path] = self.files[path].replace(
-            "</head>",
-            '<link rel="canonical" href="https://tidelab-apps.github.io/needohlist/privacy/">\n</head>',
-        )
+    def needohlist_pages(self) -> None:
+        """NeeDoh Collection product, support, terms and privacy at the app's stable routes."""
+        data = json.loads((HERE / "needohlist.json").read_text(encoding="utf-8"))
+        name = data["name"]
+        labels = {"product": "About", "support": "Support", "terms": "Terms of Use", "privacy": "Privacy Policy"}
+        routes = {"product": "needohlist/", "support": "needohlist/support/",
+                  "terms": "needohlist/terms/", "privacy": "needohlist/privacy/"}
+
+        def tabs(active: str) -> str:
+            items = []
+            for kind, label in labels.items():
+                text = esc(label)
+                items.append(f'<span aria-current="page">{text}</span>' if kind == active
+                             else f'<a href="/{routes[kind]}">{text}</a>')
+            return f'<nav class="tabs" aria-label="{esc(name)}">' + "".join(items) + '</nav>'
+
+        def write(kind: str, title: str, description: str, body: str, ru: bool = False) -> None:
+            path = routes[kind] + "index.html"
+            if ru:
+                body = ('<nav class="langs lang-jump" aria-label="Language"><a href="#ru" hreflang="ru" '
+                        'lang="ru">Русский</a></nav>') + body
+            self.shell(path, "en", title, name, None, body, description)
+            canonical = f'https://tidelab-apps.github.io/{routes[kind]}'
+            self.files[path] = self.files[path].replace(
+                "</head>", f'<link rel="canonical" href="{esc(canonical)}">\n</head>')
+
+        disclaimer = (f'<section class="card summary"><h2>Disclaimer</h2>'
+                      f'<p>{esc(data["disclaimer"])}</p></section>')
+
+        def ru_section(title: str, updated: bool, inner: str, disclaimer: bool = True) -> str:
+            stamp = f'<p class="updated">Обновлено: {esc(data["updated"])}</p>' if updated else ""
+            card = (f'<div class="card summary" style="margin-top:14px"><h3>Дисклеймер</h3>'
+                    f'<p>{esc(data["ru_disclaimer"])}</p></div>') if disclaimer else ""
+            return (f'<section class="lang-alt" lang="ru" id="ru" aria-labelledby="ru-title">'
+                    f'<h2 id="ru-title">Русский</h2><h3>{esc(title)}</h3>{stamp}{inner}{card}</section>')
+
+        product = data["product"]
+        cards = "".join(
+            f'<div class="card feature"><div class="dot" aria-hidden="true">✓</div>'
+            f'<h2>{esc(heading)}</h2><p>{esc(text)}</p></div>'
+            for heading, text in product["features"])
+        ru_product = (f'<p class="lead">{esc(product["ru"]["lead"])}</p>'
+                      f'<div class="row"><a class="btn ghost" href="/needohlist/support/">Поддержка</a>'
+                      f'<a class="btn ghost" href="/needohlist/terms/">Условия использования</a>'
+                      f'<a class="btn ghost" href="/needohlist/privacy/">Политика конфиденциальности</a></div>')
+        body = f"""<article class="doc">
+{tabs("product")}
+<h1>{esc(name)}</h1>
+<p class="lead">{esc(product["lead"])}</p>
+<p>{esc(product["card"][0])} {esc(product["card"][1])} {esc(product["card"][2])}</p>
+<p>{esc(product["card"][3])}</p>
+<div class="grid" style="margin-top:22px">{cards}</div>
+<div style="margin-top:22px">{disclaimer}</div>
+<div class="row"><a class="btn ghost" href="/needohlist/support/">Support</a><a class="btn ghost" href="/needohlist/terms/">Terms of Use</a><a class="btn ghost" href="/needohlist/privacy/">Privacy Policy</a></div>
+{ru_section(product["ru"]["title"], False, ru_product)}
+</article>"""
+        write("product", product["title"], product["description"], body, ru=True)
+
+        for kind in ("support", "terms"):
+            page = data[kind]
+            body = self.document(page["title"], "Last updated", data["updated"], page["sections"], tabs(kind))
+            body = body.replace("</article>", f'<div style="margin-top:22px">{disclaimer}</div></article>')
+            ru = page["ru"]
+            ru_inner = "".join(
+                f'<section class="card summary" style="margin-top:14px"><h3>{esc(heading)}</h3>'
+                + "".join(f'<p>{rich(self.fill(p))}</p>' for p in paragraphs)
+                + (f'<p>Применяется <a href="{EULA}">{esc(ru["eula"])}</a>.</p>' if "eula" in ru else "")
+                + "</section>"
+                for heading, paragraphs in ru["sections"])
+            body = body.replace("</article>", ru_section(ru["title"], True, ru_inner) + "</article>")
+            write(kind, page["title"], page["description"], body, ru=True)
+
+        privacy = data["privacy"]
+        body = self.document(privacy["title"], "Last updated", data["updated"], privacy["sections"], tabs("privacy"))
+        ru = privacy["ru"]
+        ru_inner = "".join(
+            f'<section class="card summary" style="margin-top:14px"><h3>{esc(heading)}</h3>'
+            + "".join(f'<p>{rich(self.fill(p))}</p>' for p in paragraphs)
+            + "</section>"
+            for heading, paragraphs in ru["sections"])
+        body = body.replace("</article>", ru_section(ru["title"], True, ru_inner, disclaimer=False) + "</article>")
+        write("privacy", privacy["title"], privacy["description"], body, ru=True)
 
     def gtaprogressguide_pages(self) -> None:
         """Local review drafts; publication requires a separate authorized gate."""
@@ -500,7 +573,7 @@ the station,la gare</pre>
         self.jpegceiling_pages()
         self.srtcheck_pages()
         self.countsession_pages()
-        self.needohlist_privacy()
+        self.needohlist_pages()
         self.gtaprogressguide_pages()
         self.not_found()
 

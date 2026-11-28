@@ -62,7 +62,7 @@ h2.section { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em
 .app-card .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .95rem; }
 .badge { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: var(--sun-wash); color: var(--sun-text); font-size: .8rem; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 14px; }
-.feature h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+.feature h3, .doc .feature h2 { margin: 10px 0 6px; font-size: 1.05rem; }
 .feature p { margin: 0; color: var(--text2); font-size: .98rem; }
 .feature .dot { width: 36px; height: 36px; border-radius: 10px; background: var(--iris-wash); color: var(--iris-text); display: grid; place-items: center; font-weight: 800; }
 .feature.pro .dot { background: var(--sun-wash); color: var(--sun-text); }
@@ -84,6 +84,13 @@ h2.section { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em
 .doc .summary { background: var(--iris-wash); border: 0; box-shadow: none; }
 .doc .summary h2 { margin-top: 0; color: var(--iris-text); }
 .doc .summary p:last-child { margin-bottom: 0; }
+.lang-jump { margin: 0 0 4px; }
+.lang-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+.lang-alt { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+.lang-alt h2 { margin-top: 0; }
+.lang-alt h3 { font-size: 1.15rem; margin: 24px 0 6px; }
+.lang-alt .card h3 { margin-top: 0; }
+.lang-alt a { overflow-wrap: anywhere; }
 code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--iris-wash); padding: 1px 5px; border-radius: 6px; }
 
 @media (max-width: 520px) {

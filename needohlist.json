@@ -1,46 +1,215 @@
 {
-  "updated": "2026-11-26",
-  "title": "NeeDoh Checklist Privacy Policy",
-  "description": "How NeeDoh Checklist handles your collection, photos, exports, purchases and support emails.",
-  "sections": [
-    [
-      "About this policy",
+  "updated": "2026-11-28",
+  "name": "NeeDoh Collection",
+  "disclaimer": "Unofficial app for fans. NeeDoh is a trademark of Schylling Inc. This app is not affiliated with, sponsored by, or endorsed by Schylling Inc.",
+  "ru_disclaimer": "Неофициальное приложение для поклонников. NeeDoh — товарный знак Schylling Inc. Приложение не связано со Schylling Inc., не спонсируется и не одобрено этой компанией.",
+  "product": {
+    "title": "NeeDoh Collection",
+    "description": "Track your NeeDoh collection. Browse sample models for free. A one-time purchase unlocks the full catalog forever. Keep, edit, and export your own collection for free. The app is in development.",
+    "lead": "Track your NeeDoh collection.",
+    "status": "In development",
+    "card": [
+      "Browse sample models for free.",
+      "A one-time purchase unlocks the full catalog forever.",
+      "Keep, edit, and export your own collection for free.",
+      "The app is in development."
+    ],
+    "features": [
       [
-        "NeeDoh Checklist is a Tidelab app. This policy explains how the app and this page handle your information. You can contact us at tidelab.apps@gmail.com."
+        "Browse samples",
+        "Browse sample models for free."
+      ],
+      [
+        "Unlock the catalog",
+        "A one-time purchase unlocks the full catalog forever."
+      ],
+      [
+        "Your own collection",
+        "Keep, edit, and export your own collection for free."
       ]
     ],
-    [
-      "Your collection and photos",
+    "ru": {
+      "title": "NeeDoh Collection",
+      "lead": "Ведите свою коллекцию NeeDoh. Посмотрите образцы бесплатно. Одна покупка открывает полный каталог навсегда. Ведите, редактируйте и экспортируйте свою коллекцию бесплатно. Приложение в разработке.",
+      "status": "Приложение в разработке"
+    }
+  },
+  "support": {
+    "title": "NeeDoh Collection support",
+    "description": "Questions about NeeDoh Collection, restoring catalog access and contacting support.",
+    "sections": [
       [
-        "The app stores your collection records, wishlist, photos you attach and app preferences on your device. The app processes selected photos on your device. Your collection and photos are not uploaded to Tidelab. The app has no Tidelab account, automatic cloud sync, advertising, analytics or tracking.",
-        "You can edit or delete records in the app. Local recovery copies can still contain earlier records and photos, including ones you removed from the current collection. To remove the app’s local data and recovery copies, delete the app from your device. System backups may contain app data depending on your device settings. You manage those backups separately. Tidelab does not receive them."
+        "Contact support",
+        [
+          "Questions about NeeDoh Collection? Email tidelab.apps@gmail.com. To recover catalog access, tap Restore Purchases in Settings using the Apple Account you originally used."
+        ]
+      ],
+      [
+        "What is free",
+        [
+          "Your own records remain free to add, view, edit and export. The full in-app catalog is unlocked with a one-time purchase."
+        ]
+      ],
+      [
+        "The app is in development",
+        [
+          "NeeDoh Collection is in development. This page describes the app as planned for its first release."
+        ]
       ]
     ],
-    [
-      "Files you export, import or share",
+    "ru": {
+      "title": "NeeDoh Collection — поддержка",
+      "sections": [
+        [
+          "Поддержка",
+          [
+            "Есть вопрос о NeeDoh Collection? Напишите на tidelab.apps@gmail.com. Чтобы восстановить доступ к каталогу, нажмите „Восстановить покупки“ в настройках приложения под той же учётной записью Apple."
+          ]
+        ]
+      ]
+    }
+  },
+  "terms": {
+    "title": "NeeDoh Collection Terms of Use",
+    "description": "NeeDoh Collection terms: the one-time in-app purchase, free records, restoring access and Apple's Standard EULA.",
+    "sections": [
       [
-        "If you choose to export a full ZIP backup, it includes collection records and attached photos. A CSV spreadsheet export contains records without photos. If you share your wishlist as text, the system share sheet lets you choose the destination or recipient.",
-        "The app reads files you select for import and prepares exports on your device. A Files provider such as iCloud Drive or a service you choose for sharing may transfer or store copies under its own privacy policy. Deleting a record or the app does not remove exported or shared copies. You manage those copies where you saved or shared them."
+        "About these terms",
+        [
+          "These terms cover NeeDoh Collection and the one-time in-app purchase that unlocks its full catalog. The app is in development."
+        ]
+      ],
+      [
+        "What the purchase includes",
+        [
+          "The full in-app catalog is unlocked with a one-time purchase. Your own records remain free to add, view, edit and export. To restore catalog access, use Restore Purchases with the same Apple Account. Apple’s Standard EULA applies."
+        ]
+      ],
+      [
+        "Payment",
+        [
+          "The purchase is a single payment through your Apple Account, not a subscription. The App Store shows the local price before you confirm. Apple handles billing. The app uses Apple’s StoreKit to check the transaction and unlock or restore catalog access."
+        ]
+      ],
+      [
+        "Your own records",
+        [
+          "Adding, viewing, editing and exporting your own collection records is free. Deleting a record or the app does not remove exported or shared copies."
+        ]
+      ],
+      [
+        "Apple’s Standard EULA",
+        [
+          "Apple’s Standard EULA applies: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+        ]
+      ],
+      [
+        "Changes and contact",
+        [
+          "These terms may be updated when the app changes. The date at the top shows the current version. Questions: tidelab.apps@gmail.com."
+        ]
       ]
     ],
-    [
-      "Purchases through Apple",
+    "ru": {
+      "title": "NeeDoh Collection — условия использования",
+      "eula": "стандартное лицензионное соглашение Apple",
+      "sections": [
+        [
+          "Разовая покупка",
+          [
+            "Полный каталог в приложении открывается разовой покупкой. Свои записи можно добавлять, просматривать, редактировать и экспортировать бесплатно. Чтобы восстановить доступ к каталогу, выберите „Восстановить покупки“ под той же учётной записью Apple."
+          ]
+        ]
+      ]
+    }
+  },
+  "privacy": {
+    "title": "NeeDoh Collection Privacy Policy",
+    "description": "How NeeDoh Collection handles your collection, photos, exports, purchases and support emails.",
+    "sections": [
       [
-        "Apple processes purchases and handles billing details. The app uses Apple’s StoreKit to check transactions and unlock or restore paid access. Tidelab does not receive your payment card details. Apple handles purchases and its device services under its privacy policy: https://www.apple.com/legal/privacy/."
+        "About this policy",
+        [
+          "NeeDoh Collection is a Tidelab app. This policy explains how the app and this page handle your information. You can contact us at tidelab.apps@gmail.com."
+        ]
+      ],
+      [
+        "Your collection and photos",
+        [
+          "The app stores your collection records, wishlist, photos you attach and app preferences on your device. The app processes selected photos on your device. Your collection and photos are not uploaded to Tidelab. The app has no Tidelab account, automatic cloud sync, advertising, analytics or tracking.",
+          "You can edit or delete records in the app. Local recovery copies can still contain earlier records and photos, including ones you removed from the current collection. To remove the app’s local data and recovery copies, delete the app from your device. System backups may contain app data depending on your device settings. You manage those backups separately. Tidelab does not receive them."
+        ]
+      ],
+      [
+        "Files you export, import or share",
+        [
+          "If you choose to export a full ZIP backup, it includes collection records and attached photos. A CSV spreadsheet export contains records without photos. If you share your wishlist as text, the system share sheet lets you choose the destination or recipient.",
+          "The app reads files you select for import and prepares exports on your device. A Files provider such as iCloud Drive or a service you choose for sharing may transfer or store copies under its own privacy policy. Deleting a record or the app does not remove exported or shared copies. You manage those copies where you saved or shared them."
+        ]
+      ],
+      [
+        "Purchases through Apple",
+        [
+          "Apple processes purchases and handles billing details. The app uses Apple’s StoreKit to check transactions and unlock or restore paid access. Tidelab does not receive your payment card details. Apple handles purchases and its device services under its privacy policy: https://www.apple.com/legal/privacy/."
+        ]
+      ],
+      [
+        "Support email and deletion requests",
+        [
+          "If you choose to email support, Tidelab receives your email address, message and anything you attach. We use this information to respond to your request and keep correspondence as needed to handle the request and related follow-up. Our support mailbox uses Gmail. Google and your email provider process correspondence under their own policies. See Google’s privacy policy at https://policies.google.com/privacy.",
+          "For privacy questions or to request deletion of correspondence held by Tidelab, email tidelab.apps@gmail.com. Please avoid including private photos or collection files unless they are needed to explain the issue."
+        ]
+      ],
+      [
+        "Website hosting",
+        [
+          "GitHub Pages hosts this policy. Tidelab adds no analytics, tracking cookies or forms to this page. GitHub logs visitors’ IP addresses for security, including visits without a GitHub account. See GitHub’s privacy statement at https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement."
+        ]
       ]
     ],
-    [
-      "Support email and deletion requests",
-      [
-        "If you choose to email support, Tidelab receives your email address, message and anything you attach. We use this information to respond to your request and keep correspondence as needed to handle the request and related follow-up. Our support mailbox uses Gmail. Google and your email provider process correspondence under their own policies. See Google’s privacy policy at https://policies.google.com/privacy.",
-        "For privacy questions or to request deletion of correspondence held by Tidelab, email tidelab.apps@gmail.com. Please avoid including private photos or collection files unless they are needed to explain the issue."
+    "ru": {
+      "title": "Политика конфиденциальности NeeDoh Collection",
+      "sections": [
+        [
+          "Об этой политике",
+          [
+            "NeeDoh Collection — приложение Tidelab. В этой политике объясняется, как приложение и эта страница обращаются с вашей информацией. Связаться с нами можно по адресу tidelab.apps@gmail.com."
+          ]
+        ],
+        [
+          "Ваша коллекция и фотографии",
+          [
+            "Приложение хранит записи вашей коллекции, список желаемого, прикреплённые фотографии и настройки приложения на вашем устройстве. Выбранные фотографии приложение обрабатывает на вашем устройстве. Ваша коллекция и фотографии не загружаются в Tidelab. В приложении нет учётной записи Tidelab, автоматической облачной синхронизации, рекламы, аналитики и отслеживания.",
+            "Вы можете редактировать и удалять записи в приложении. Локальные копии для восстановления могут по-прежнему содержать прежние записи и фотографии, в том числе удалённые из текущей коллекции. Чтобы удалить локальные данные приложения и копии для восстановления, удалите приложение с устройства. Системные резервные копии могут содержать данные приложения в зависимости от настроек устройства. Такими копиями вы управляете отдельно. Tidelab их не получает."
+          ]
+        ],
+        [
+          "Файлы, которые вы экспортируете, импортируете или передаёте",
+          [
+            "Если вы решите экспортировать полную резервную копию ZIP, она содержит записи коллекции и прикреплённые фотографии. Экспорт в таблицу CSV содержит записи без фотографий. Если вы передаёте список желаемого текстом, системное меню «Поделиться» позволяет выбрать место или получателя.",
+            "Приложение читает файлы, которые вы выбираете для импорта, и готовит экспорт на вашем устройстве. Провайдер файлов, например iCloud Drive, или выбранный вами для передачи сервис может передавать или хранить копии по собственной политике конфиденциальности. Удаление записи или приложения не удаляет экспортированные или переданные копии. Такими копиями вы управляете там, где сохранили или передали их."
+          ]
+        ],
+        [
+          "Покупки через Apple",
+          [
+            "Apple обрабатывает покупки и платёжные данные. Приложение использует StoreKit от Apple, чтобы проверять транзакции и открывать или восстанавливать платный доступ. Tidelab не получает данные вашей платёжной карты. Покупки и службы Apple на устройстве регулируются политикой конфиденциальности Apple: https://www.apple.com/legal/privacy/."
+          ]
+        ],
+        [
+          "Письма в поддержку и запросы на удаление",
+          [
+            "Если вы пишете в поддержку, Tidelab получает ваш адрес электронной почты, сообщение и всё, что вы приложите. Мы используем эту информацию, чтобы ответить на ваш запрос, и храним переписку, пока она нужна для обработки запроса и последующих действий по нему. Наш почтовый ящик поддержки работает на Gmail. Google и ваш почтовый провайдер обрабатывают переписку по своим политикам. Политика конфиденциальности Google: https://policies.google.com/privacy.",
+            "С вопросами о конфиденциальности или для удаления переписки, хранящейся у Tidelab, напишите на tidelab.apps@gmail.com. Пожалуйста, не прикладывайте личные фотографии или файлы коллекции, если они не нужны для объяснения проблемы."
+          ]
+        ],
+        [
+          "Размещение сайта",
+          [
+            "Эта политика размещена на GitHub Pages. Tidelab не добавляет на эту страницу аналитику, отслеживающие cookies или формы. GitHub регистрирует IP-адреса посетителей для безопасности, в том числе при посещении без учётной записи GitHub. Заявление GitHub о конфиденциальности: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement."
+          ]
+        ]
       ]
-    ],
-    [
-      "Website hosting",
-      [
-        "GitHub Pages hosts this policy. Tidelab adds no analytics, tracking cookies or forms to this page. GitHub logs visitors’ IP addresses for security, including visits without a GitHub account. See GitHub’s privacy statement at https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement."
-      ]
-    ]
-  ]
+    }
+  }
 }
