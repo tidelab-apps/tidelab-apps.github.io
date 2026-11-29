@@ -5,12 +5,12 @@
   "ru_disclaimer": "Неофициальное приложение для поклонников. NeeDoh — товарный знак Schylling Inc. Приложение не связано со Schylling Inc., не спонсируется и не одобрено этой компанией.",
   "product": {
     "title": "NeeDoh Collection",
-    "description": "Track your NeeDoh collection. Browse sample models for free. A one-time purchase unlocks the full catalog forever. Keep, edit, and export your own collection for free. The app is in development.",
-    "lead": "Track your NeeDoh collection.",
+    "description": "Track your NeeDoh collection. Free to download. Explore sample models for free. One in-app purchase unlocks the full catalog forever. Keep, edit, and export your own collection for free. The app is in development.",
+    "lead": "Free to download.",
     "status": "In development",
     "card": [
-      "Browse sample models for free.",
-      "A one-time purchase unlocks the full catalog forever.",
+      "Explore sample models for free.",
+      "One in-app purchase unlocks the full catalog forever.",
       "Keep, edit, and export your own collection for free.",
       "The app is in development."
     ],
@@ -21,7 +21,7 @@
       ],
       [
         "Unlock the catalog",
-        "A one-time purchase unlocks the full catalog forever."
+        "One in-app purchase unlocks the full catalog forever."
       ],
       [
         "Your own collection",
@@ -30,7 +30,7 @@
     ],
     "ru": {
       "title": "NeeDoh Collection",
-      "lead": "Ведите свою коллекцию NeeDoh. Посмотрите образцы бесплатно. Одна покупка открывает полный каталог навсегда. Ведите, редактируйте и экспортируйте свою коллекцию бесплатно. Приложение в разработке.",
+      "lead": "Ведите свою коллекцию NeeDoh. Скачайте бесплатно и посмотрите образцы. Одна покупка в приложении открывает полный каталог навсегда. Ведите, редактируйте и экспортируйте свою коллекцию бесплатно. Приложение в разработке.",
       "status": "Приложение в разработке"
     }
   },
