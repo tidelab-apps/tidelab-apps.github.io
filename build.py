@@ -24,6 +24,33 @@ BACKUP_UPDATED = "2026-11-01"
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 KINDS = ("privacy", "support", "terms")
 LANGS = ("en", "ru", "de")
+
+SITE_ORIGIN = "https://tidelab-apps.github.io"
+OG_IMAGE = SITE_ORIGIN + "/assets/og-image.png"
+
+# Meta descriptions for the pages whose title alone is shorter than 50 characters. Keep each one
+# between 50 and 160 characters (the audits check that range); OG uses the same text.
+BACKUP_DESCRIPTIONS = {
+    "privacy": "How Tidelab Backup handles Google user data: it uses only drive.file, stores everything in the owner's own Drive and shares nothing.",
+    "terms": "Terms of use for the private Tidelab Backup tool: the Google account, no warranty, stopping access and how changes are handled.",
+}
+DECKLET_DESCRIPTIONS = {
+    ("en", "privacy"): "How Decklet handles your data: everything stays on your iPhone, with no account, no tracking and no analytics.",
+    ("en", "support"): "Get help with Decklet: how to import cards, fix a backup problem and reach the Tidelab team by e-mail.",
+    ("en", "terms"): "Terms of use for Decklet: the licence, in-app purchases, your own content and the limits of our liability.",
+    ("ru", "privacy"): "Как Decklet обращается с данными: всё остаётся на вашем iPhone, нет аккаунта, отслеживания и аналитики.",
+    ("ru", "support"): "Помощь по Decklet: как импортировать карточки, исправить проблему с копией и написать команде Tidelab.",
+    ("ru", "terms"): "Условия использования Decklet: лицензия, встроенные покупки, ваш собственный контент и пределы ответственности.",
+    ("de", "privacy"): "Wie Decklet mit deinen Daten umgeht: alles bleibt auf deinem iPhone, kein Konto, kein Tracking und keine Analyse.",
+    ("de", "support"): "Hilfe zu Decklet: Karten importieren, ein Backup erstellen und wiederherstellen und das Tidelab-Team per E-Mail erreichen.",
+    ("de", "terms"): "Nutzungsbedingungen für Decklet: Lizenz, In-App-Käufe, deine eigenen Inhalte und die Grenzen unserer Haftung.",
+}
+JPEGCEILING_DESCRIPTIONS = {
+    ("en", "privacy"): "How JPEGCeiling handles your photos and data: the app works on your device and keeps your images private.",
+    ("en", "support"): "Get help with JPEGCeiling: how the app compresses photos, what to do about a problem and how to contact Tidelab.",
+    ("ru", "privacy"): "Как JPEGCeiling обращается с вашими фото и данными: приложение работает на устройстве и не передаёт снимки.",
+    ("ru", "support"): "Помощь по JPEGCeiling: как приложение сжимает фото, что делать при проблеме и как связаться с Tidelab.",
+}
 # English only for now (owner, 2026-11-01): the ru and de Decklet pages are still built and served at their
 # addresses, but no page links to them and there is no language switch. To bring the switch back, pass
 # {code: href} as langs to shell() again.
@@ -144,6 +171,14 @@ class Site:
                 text = text.replace("{{" + name + "}}", self.config[key])
         return text
 
+    def page_url(self, path: str) -> str:
+        """Absolute URL of a page, with a trailing slash for directory indexes."""
+        if path == "index.html":
+            return SITE_ORIGIN + "/"
+        if path.endswith("/index.html"):
+            return SITE_ORIGIN + "/" + path[: -len("index.html")]
+        return SITE_ORIGIN + "/" + path
+
     def shell(self, path: str, lang: str, title: str, crumb: str, langs: dict | None, body: str, description: str) -> None:
         """One page. path is relative to the site root, e.g. 'decklet/ru/privacy/index.html'."""
         root = "../" * path.count("/")
@@ -156,6 +191,7 @@ class Site:
             items = [f'<span aria-current="true">{code.upper()}</span>' if code == lang else f'<a href="{href}" hreflang="{code}" lang="{code}">{code.upper()}</a>'
                      for code, href in langs.items()]
             top.append(f'<nav class="langs" aria-label="Language">{"".join(items)}</nav>')
+        canonical = self.page_url(path)
         page = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -166,6 +202,15 @@ class Site:
 <meta name="theme-color" content="#100E1A" media="(prefers-color-scheme: dark)">
 <meta name="description" content="{esc(description)}">
 <title>{esc(title)}</title>
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tidelab">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{canonical}">
+<meta property="og:description" content="{esc(description)}">
 <link rel="icon" href="{root}assets/tidelab.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/site.css">
 </head>
@@ -258,7 +303,7 @@ class Site:
             for k in KINDS) + "</nav>"
         body = self.document(legal[f"{kind}_title"], legal["updated"], self.legal_updated, legal[kind], tabs)
         crumb = f'<a href="../">Decklet</a>'
-        self.shell(path, lang, legal[f"{kind}_title"], crumb, None, body, legal[f"{kind}_title"])
+        self.shell(path, lang, legal[f"{kind}_title"], crumb, None, body, DECKLET_DESCRIPTIONS[(lang, kind)])
 
     def csv_guide(self) -> None:
         body = f'''<article class="doc">
@@ -321,9 +366,6 @@ the station,la gare</pre>
             raise ValueError("campaign_provider_token must be the numeric pt from an App Store Connect campaign link")
         for slug, code in (("import-csv", "csv"), ("offline-flashcards", "offline"), ("exam-flashcards", "exam")):
             path = f"decklet/{slug}/index.html"
-            original = self.files[path]
-            canonical = f'<link rel="canonical" href="https://tidelab-apps.github.io/decklet/{slug}/">'
-            self.files[path] = original.replace('</head>', canonical + '\n</head>')
             canonical_page = self.files[path]
             if not token:
                 continue
@@ -362,7 +404,7 @@ the station,la gare</pre>
             tabs = '<nav class="tabs" aria-label="Tidelab Backup">' + '<a href="../">About</a>' + "".join(
                 f'<span aria-current="page">{v}</span>' if k == kind else f'<a href="../{k}/">{v}</a>' for k, v in names.items()) + "</nav>"
             self.shell(f"backup/{kind}/index.html", "en", title, '<a href="../">Backup</a>', None,
-                       self.document(title, "Last updated", BACKUP_UPDATED, sections, tabs), title)
+                       self.document(title, "Last updated", BACKUP_UPDATED, sections, tabs), BACKUP_DESCRIPTIONS[kind])
 
     def chordcard_pages(self) -> None:
         """ChordParcel uses the stable paths already linked by its iOS build."""
@@ -404,7 +446,8 @@ the station,la gare</pre>
                 root = "../" * (2 if lang == "en" else 3)
                 langs = {"en": f"{root}jpegceiling/{kind}/",
                          "ru": f"{root}jpegceiling/ru/{kind}/"}
-                self.shell(base + "index.html", lang, page["title"], "JPEGCeiling", langs, body, page["title"])
+                self.shell(base + "index.html", lang, page["title"], "JPEGCeiling", langs, body,
+                           JPEGCEILING_DESCRIPTIONS[(lang, kind)])
 
     def srtcheck_pages(self) -> None:
         """Source-audited SRTPatch help pages at the app's stable technical route."""
@@ -470,9 +513,6 @@ the station,la gare</pre>
                 body = ('<nav class="langs lang-jump" aria-label="Language"><a href="#ru" hreflang="ru" '
                         'lang="ru">Русский</a></nav>') + body
             self.shell(path, "en", title, name, None, body, description)
-            canonical = f'https://tidelab-apps.github.io/{routes[kind]}'
-            self.files[path] = self.files[path].replace(
-                "</head>", f'<link rel="canonical" href="{esc(canonical)}">\n</head>')
 
         disclaimer = (f'<section class="card summary"><h2>Disclaimer</h2>'
                       f'<p>{esc(data["disclaimer"])}</p></section>')
@@ -547,15 +587,52 @@ the station,la gare</pre>
             self.shell(path, "en", page["title"], data["name"], None, body, page["description"])
             self.files[path] = self.files[path].replace(self.config["support_email"], "appstore@goldybin.com")
             self.files[path] = self.files[path].replace('</head>', '<style>.wrap { overflow-wrap: anywhere; }</style>\n</head>')
-            canonical = f'https://tidelab-apps.github.io/{data["slug"]}/{kind}/'
-            self.files[path] = self.files[path].replace('</head>',
-                f'<link rel="canonical" href="{esc(canonical)}">\n</head>')
 
     def not_found(self) -> None:
         body = '<section class="hero"><h1>Page not found</h1><p class="lead">This page does not exist. <a href="/">Go to the Tidelab home page</a>.</p></section>'
-        self.shell("404.html", "en", "Page not found · Tidelab", "", None, body, "Page not found")
+        self.shell("404.html", "en", "Page not found · Tidelab", "", None, body,
+                   "The page you asked for does not exist. Go to the Tidelab home page to find our apps, support and legal pages.")
         # GitHub Pages serves 404.html for every missing path, so its links must be absolute.
         self.files["404.html"] = self.files["404.html"].replace('href="./', 'href="/').replace('src="./', 'src="/')
+
+    def site_files(self) -> None:
+        """sitemap.xml, llms.txt and robots.txt, built from the pages the generator writes."""
+        pages = {p for p in self.files if p == "index.html" or p.endswith("/index.html")}
+        pages.add("pecha-path/index.html")  # a built PWA kept in the repository, not written by this script
+        urls = sorted(self.page_url(p) for p in pages
+                      if "from-bluesky" not in p and "from-mastodon" not in p)
+        sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        sitemap.extend(f"  <url><loc>{esc(url)}</loc></url>" for url in urls)
+        sitemap.append("</urlset>")
+        self.files["sitemap.xml"] = "\n".join(sitemap) + "\n"
+        self.files["robots.txt"] = (
+            "User-agent: *\n"
+            "Allow: /\n"
+            "\n"
+            f"Sitemap: {SITE_ORIGIN}/sitemap.xml\n")
+        app_lines = []
+        if self.with_decklet:
+            app_lines.append("- [Decklet](https://tidelab-apps.github.io/decklet/): flashcards with spaced repetition for iPhone.")
+        app_lines.extend([
+            "- [Pecha Path](https://tidelab-apps.github.io/pecha-path/): a free app for reading classical Tibetan.",
+            "- [ChordParcel](https://tidelab-apps.github.io/chordcard/): transpose your own chord sheet and share the new copy.",
+            "- [NeeDoh Collection](https://tidelab-apps.github.io/needohlist/): track, edit and export a NeeDoh collection.",
+            "- [Tidelab Backup](https://tidelab-apps.github.io/backup/): encrypted backups in the owner's own Google Drive.",
+            "- [JPEGCeiling](https://tidelab-apps.github.io/jpegceiling/privacy/): help and legal pages for JPEGCeiling.",
+            "- [SRTPatch](https://tidelab-apps.github.io/srtcheck/privacy/): help and legal pages for SRTPatch.",
+            "- [CountSession](https://tidelab-apps.github.io/countsession/privacy/): help and legal pages for CountSession.",
+        ])
+        about_lines = ["- [Home](https://tidelab-apps.github.io/): who we are and what we make."]
+        if self.with_decklet:
+            about_lines.append("- [Support](https://tidelab-apps.github.io/decklet/support/): how to reach us.")
+        self.files["llms.txt"] = (
+            "# Tidelab\n\n"
+            "> Tidelab is a small independent studio that makes focused, private apps for iPhone. Our apps keep your data on your device: no tracking, no ads, and no account unless an app really needs one.\n\n"
+            "## Apps\n\n"
+            + "\n".join(app_lines) + "\n\n"
+            "## About\n\n"
+            + "\n".join(about_lines) + "\n")
 
     def build(self) -> None:
         self.legal_updated = self.legal_module_updated
@@ -576,6 +653,7 @@ the station,la gare</pre>
         self.needohlist_pages()
         self.gtaprogressguide_pages()
         self.not_found()
+        self.site_files()
 
 
 def load_legal(path: Path):

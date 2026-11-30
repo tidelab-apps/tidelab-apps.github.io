@@ -1,0 +1,19 @@
+# Tidelab
+
+> Tidelab is a small independent studio that makes focused, private apps for iPhone. Our apps keep your data on your device: no tracking, no ads, and no account unless an app really needs one.
+
+## Apps
+
+- [Decklet](https://tidelab-apps.github.io/decklet/): flashcards with spaced repetition for iPhone.
+- [Pecha Path](https://tidelab-apps.github.io/pecha-path/): a free app for reading classical Tibetan.
+- [ChordParcel](https://tidelab-apps.github.io/chordcard/): transpose your own chord sheet and share the new copy.
+- [NeeDoh Collection](https://tidelab-apps.github.io/needohlist/): track, edit and export a NeeDoh collection.
+- [Tidelab Backup](https://tidelab-apps.github.io/backup/): encrypted backups in the owner's own Google Drive.
+- [JPEGCeiling](https://tidelab-apps.github.io/jpegceiling/privacy/): help and legal pages for JPEGCeiling.
+- [SRTPatch](https://tidelab-apps.github.io/srtcheck/privacy/): help and legal pages for SRTPatch.
+- [CountSession](https://tidelab-apps.github.io/countsession/privacy/): help and legal pages for CountSession.
+
+## About
+
+- [Home](https://tidelab-apps.github.io/): who we are and what we make.
+- [Support](https://tidelab-apps.github.io/decklet/support/): how to reach us.
