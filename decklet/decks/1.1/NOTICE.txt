@@ -1,0 +1,25 @@
+Japanese: first words
+150 Japanese–English flashcards from Decklet 1.1 (deck revision 1)
+Data file: deck-ja-words.json
+
+Source: JMdict, the Japanese-Multilingual Dictionary.
+Dictionary data copyright © James William Breen and the Electronic
+Dictionary Research and Development Group (EDRDG).
+Project: https://www.edrdg.org/jmdict/j_jmdict.html
+EDRDG dictionary licence and warranty notice:
+https://www.edrdg.org/edrdg/newlic.html
+
+Source version: scriptin/jmdict-simplified 3.6.2+20261201004531,
+English common entries (eng-common).
+https://github.com/scriptin/jmdict-simplified/releases/tag/3.6.2%2B20261201004531
+
+Tidelab selected and ordered the source entries, chose one spelling,
+one reading and one everyday sense per card, and added romanized readings.
+The source record and sense references are retained with each card.
+
+The adapted deck is licensed under Creative Commons Attribution-ShareAlike
+4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+You may copy, share and adapt the deck under this licence. Keep this notice
+with the file when sharing, credit the source and indicate further changes.
